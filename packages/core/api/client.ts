@@ -41,6 +41,7 @@ import type {
   CreateDocFolderRequest,
 } from "../types/doc";
 import type { ZodType } from "zod";
+import type { ServerDirectoryListing } from "../types/server-directory";
 import { AgentRuntimeSchema, EMPTY_RUNTIME } from "../runtimes/schema";
 import type { IssueWakeup, IssueWakeupInput, IssueWakeupSummaryRow, IssueWaitingSummaryRow, PausedWakeup, SystemWakeup, WakeupRun, WorkspaceSystemWakeup } from "../types/issue-wakeup";
 import type { WorkspaceWakeupPage, WorkspaceWakeupFilters } from "../types/issue-wakeup";
@@ -499,6 +500,7 @@ import {
   ListPrivateProjectsResponseSchema,
   ProjectSubscriptionSchema,
   ListProjectsResponseSchema,
+  ServerDirectoryListingSchema,
   EMPTY_PROJECT,
   EMPTY_LIST_PROJECTS_RESPONSE,
   SearchProjectsResponseSchema,
@@ -5934,6 +5936,15 @@ export class ApiClient {
   }
 
   // Projects
+  async listServerDirectories(daemonId: string, path: string, signal?: AbortSignal): Promise<ServerDirectoryListing> {
+    const search = new URLSearchParams({ daemon_id: daemonId });
+    if (path) search.set("path", path);
+    const raw = await this.fetch<unknown>(`/api/server-directories?${search}`, { signal });
+    return parseWithFallback(raw, ServerDirectoryListingSchema, { path: "", parent: null, entries: [], selectable: false }, {
+      endpoint: "GET /api/server-directories",
+    });
+  }
+
   async listProjects(params?: { status?: string; include_archived?: boolean }): Promise<ListProjectsResponse> {
     const search = new URLSearchParams();
     if (params?.status) search.set("status", params.status);

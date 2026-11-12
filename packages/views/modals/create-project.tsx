@@ -1638,7 +1638,7 @@ export function CreateProjectModal({
                 }
               />
             )}
-            <PopoverContent side="top" align="start" className={cn("p-2 space-y-2", sourceMode === "local" && !desktop ? "w-96 max-w-[calc(100vw-2rem)]" : "w-72")} finalFocus={hasSource ? undefined : moreOptionsRef}>
+            <PopoverContent side="top" align="start" className={cn("p-2 space-y-2", sourceMode === "local" && !desktop ? "w-80 max-w-[calc(100vw-2rem)]" : "w-72")} finalFocus={hasSource ? undefined : moreOptionsRef}>
               {sourcePopoverBody}
             </PopoverContent>
           </Popover>

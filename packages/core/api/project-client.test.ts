@@ -28,6 +28,20 @@ describe("project API response boundaries", () => {
     expect(await client[name]("project")).toMatchObject({ status: "unknown", overdue: false });
   });
 
+  it("validates folder browser responses and safely encodes paths", async () => {
+    const listing = { path: "/home/dev/project + notes", parent: "/home/dev", entries: [], selectable: true };
+    const fetchImpl = vi.fn(async (_input: string | URL | Request) => Response.json(listing));
+    vi.stubGlobal("fetch", fetchImpl);
+    const client = new ApiClient("https://api.example.test");
+    expect(await client.listServerDirectories("daemon-1", listing.path)).toEqual(listing);
+    expect(new URL(String(fetchImpl.mock.calls[0]?.[0])).searchParams.get("path")).toBe(listing.path);
+  });
+
+  it.each([null, {}, { path: "/home/dev", entries: "wrong", selectable: true }])("does not allow selecting a malformed folder response", async (body) => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json(body)));
+    const client = new ApiClient("https://api.example.test");
+    expect(await client.listServerDirectories("daemon-1", "")).toEqual({ path: "", parent: null, entries: [], selectable: false });
+  });
   it.each(endpoints)("validates %s responses from older backends", async (endpoint) => {
     const body = endpoint === "list" ? { projects: [project], total: 1 } : project;
     vi.stubGlobal("fetch", vi.fn().mockImplementation(async () =>

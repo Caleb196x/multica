@@ -12,6 +12,10 @@ import {
 } from "./runtime-urls";
 
 describe("resolveRemoteApiUrl", () => {
+  it("leaves the web host's directory browser to its local route", () => {
+    expect(runtimeRewriteDestination("/api/server-directories", { REMOTE_API_URL: "http://backend:8080" })).toBeUndefined();
+    expect(runtimeRewriteDestination("/api/projects", { REMOTE_API_URL: "http://backend:8080" })).toBe("http://backend:8080/api/projects");
+  });
   it("prefers REMOTE_API_URL when explicitly configured", () => {
     expect(
       resolveRemoteApiUrl({

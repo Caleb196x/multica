@@ -201,7 +201,21 @@
       "directory_path_placeholder": "/home/user/projects/app",
       "directory_path_hint": "Indiquez un chemin absolu existant et accessible en écriture sur la machine choisie.",
       "directory_path_absolute": "Saisissez un chemin absolu.",
-      "directory_no_machines": "Aucune machine en ligne disponible. Demandez au propriétaire du runtime de partager son accès."
+      "directory_no_machines": "Aucune machine en ligne disponible. Demandez au propriétaire du runtime de partager son accès.",
+      "directory_browse": "Parcourir",
+      "directory_browser_title": "Choisir un dossier sur {{machine}}",
+      "directory_browser_root": "Racine de navigation",
+      "directory_browser_up": "Dossier parent",
+      "directory_browser_loading": "Chargement des dossiers...",
+      "directory_browser_error": "Impossible de lire ce dossier. Vérifiez le chemin et les droits d’accès.",
+      "directory_browser_retry": "Réessayer",
+      "directory_browser_search": "Rechercher un dossier...",
+      "directory_browser_empty": "Aucun dossier correspondant.",
+      "directory_browser_root_hint": "Choisissez un sous-dossier de projet.",
+      "directory_browser_select": "Utiliser ce dossier",
+      "directory_mode": "Mode d’exécution",
+      "directory_mode_direct_hint": "Modifie ce dossier directement, une exécution à la fois.",
+      "directory_mode_worktree_hint": "Utilise une copie isolée ; nécessite un dépôt Git."
     }
   },
   "create_issue": {

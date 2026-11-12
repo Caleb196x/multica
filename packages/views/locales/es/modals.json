@@ -176,7 +176,21 @@
       "directory_path_placeholder": "/home/user/projects/app",
       "directory_path_hint": "Indica una ruta absoluta existente y con permiso de escritura en la máquina seleccionada.",
       "directory_path_absolute": "Introduce una ruta absoluta.",
-      "directory_no_machines": "No hay máquinas en línea disponibles. Pide al propietario del entorno que comparta el acceso."
+      "directory_no_machines": "No hay máquinas en línea disponibles. Pide al propietario del entorno que comparta el acceso.",
+      "directory_browse": "Examinar",
+      "directory_browser_title": "Elegir carpeta en {{machine}}",
+      "directory_browser_root": "Raíz de navegación",
+      "directory_browser_up": "Carpeta superior",
+      "directory_browser_loading": "Cargando carpetas...",
+      "directory_browser_error": "No se puede leer la carpeta. Comprueba la ruta y los permisos.",
+      "directory_browser_retry": "Reintentar",
+      "directory_browser_search": "Buscar carpetas...",
+      "directory_browser_empty": "No hay carpetas coincidentes.",
+      "directory_browser_root_hint": "Elige una subcarpeta de proyecto.",
+      "directory_browser_select": "Usar este directorio",
+      "directory_mode": "Modo de ejecución",
+      "directory_mode_direct_hint": "Modifica esta carpeta directamente, una ejecución a la vez.",
+      "directory_mode_worktree_hint": "Usa una copia aislada; requiere un repositorio Git."
     }
   },
   "create_issue": {

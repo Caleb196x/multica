@@ -72,8 +72,9 @@ RUN apk add --no-cache "libcrypto3>=3.5.8-r0" "libssl3>=3.5.8-r0"
 ENV NODE_ENV=production
 ENV REMOTE_API_URL=http://backend:8080
 
+ARG APP_UID=1001
 RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+    adduser --system --uid ${APP_UID} nextjs
 
 # Copy standalone output (includes traced node_modules)
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./

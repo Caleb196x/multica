@@ -200,7 +200,21 @@
       "directory_path_placeholder": "/home/user/projects/app",
       "directory_path_hint": "填寫所選機器上已存在且可讀寫的絕對路徑。",
       "directory_path_absolute": "請輸入絕對路徑。",
-      "directory_no_machines": "沒有可用的線上機器，請讓執行環境擁有者共用使用權限。"
+      "directory_no_machines": "沒有可用的線上機器，請讓執行環境擁有者共用使用權限。",
+      "directory_browse": "瀏覽",
+      "directory_browser_title": "在 {{machine}} 上選擇資料夾",
+      "directory_browser_root": "瀏覽根目錄",
+      "directory_browser_up": "上一層",
+      "directory_browser_loading": "正在讀取資料夾...",
+      "directory_browser_error": "無法讀取此目錄，請檢查路徑和存取權限。",
+      "directory_browser_retry": "重試",
+      "directory_browser_search": "搜尋資料夾...",
+      "directory_browser_empty": "沒有相符的資料夾。",
+      "directory_browser_root_hint": "請選擇專案子目錄。",
+      "directory_browser_select": "選擇此目錄",
+      "directory_mode": "執行方式",
+      "directory_mode_direct_hint": "直接修改此目錄，同一時間執行一個任務。",
+      "directory_mode_worktree_hint": "使用獨立工作副本，需要 Git 儲存庫。"
     }
   },
   "create_issue": {

@@ -2156,6 +2156,13 @@ export const EMPTY_PROJECT: Project = {
   created_at: "", updated_at: "", issue_count: 0, done_count: 0, resource_count: 0,
 };
 
+export const ServerDirectoryListingSchema = z.object({
+  path: z.string().min(1),
+  parent: z.string().nullable().default(null),
+  entries: z.array(z.object({ name: z.string(), path: z.string().min(1) })).default([]),
+  selectable: z.boolean().default(false),
+});
+
 export const ListProjectsResponseSchema = z.object({
   projects: z.array(ProjectSchema).default([]),
   total: z.number().default(0),

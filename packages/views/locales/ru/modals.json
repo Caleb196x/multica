@@ -197,7 +197,21 @@
       "directory_path_placeholder": "/home/user/projects/app",
       "directory_path_hint": "Укажите существующий абсолютный путь с правом записи на выбранной машине.",
       "directory_path_absolute": "Введите абсолютный путь.",
-      "directory_no_machines": "Нет доступных машин в сети. Попросите владельца среды предоставить доступ."
+      "directory_no_machines": "Нет доступных машин в сети. Попросите владельца среды предоставить доступ.",
+      "directory_browse": "Обзор",
+      "directory_browser_title": "Выберите папку на {{machine}}",
+      "directory_browser_root": "Корень просмотра",
+      "directory_browser_up": "Родительская папка",
+      "directory_browser_loading": "Загрузка папок...",
+      "directory_browser_error": "Не удалось прочитать папку. Проверьте путь и права доступа.",
+      "directory_browser_retry": "Повторить",
+      "directory_browser_search": "Поиск папок...",
+      "directory_browser_empty": "Подходящих папок нет.",
+      "directory_browser_root_hint": "Выберите подпапку проекта.",
+      "directory_browser_select": "Выбрать эту папку",
+      "directory_mode": "Режим выполнения",
+      "directory_mode_direct_hint": "Изменяет папку напрямую, по одному заданию за раз.",
+      "directory_mode_worktree_hint": "Использует отдельную рабочую копию; требуется репозиторий Git."
     }
   },
   "create_issue": {

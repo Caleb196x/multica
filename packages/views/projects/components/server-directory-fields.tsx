@@ -4,8 +4,10 @@ import { useId } from "react";
 import type { AgentRuntime, LocalDirectoryExecutionMode } from "@multica/core/types";
 import { Input } from "@multica/ui/components/ui/input";
 import { Button } from "@multica/ui/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@multica/ui/components/ui/select";
 import { useT } from "../../i18n";
-import { LocalDirectoryModeOptions, type WorktreeUnavailableReason } from "./local-directory-mode-dialog";
+import type { WorktreeUnavailableReason } from "./local-directory-mode-options";
+import { ServerDirectoryBrowser } from "./server-directory-browser";
 
 export interface DirectoryMachine {
   daemonId: string;
@@ -42,31 +44,46 @@ export function ServerDirectoryFields({ machines, daemonId, path, mode, unavaila
   onClear: () => void;
 }) {
   const { t } = useT("modals");
+  const { t: tProjects } = useT("projects");
   const id = useId();
   const invalidPath = !!path.trim() && !isAbsoluteDirectory(path);
+  const machineItems = machines.map((machine) => ({ value: machine.daemonId, label: machine.name }));
+  const modeItems = [
+    { value: "in_place", label: tProjects(($) => $.resources.mode_badge_in_place) },
+    { value: "worktree", label: tProjects(($) => $.resources.mode_badge_worktree) },
+  ];
   return (
-    <div className="space-y-3">
-      <div className="space-y-1">
+    <div className="space-y-3 p-1">
+      <div className="space-y-1.5">
         <label htmlFor={`${id}-machine`} className="text-caption font-medium">{t(($) => $.create_project.web.directory_machine)}</label>
-        <select id={`${id}-machine`} value={daemonId} onChange={(event) => onDaemonChange(event.target.value)}
-          disabled={machines.length === 0}
-          className="h-8 w-full rounded-md border bg-background px-2 text-caption focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <option value="" disabled>{t(($) => $.create_project.web.directory_machine_placeholder)}</option>
-          {machines.map((machine) => <option key={machine.daemonId} value={machine.daemonId}>{machine.name}</option>)}
-        </select>
+        <Select items={machineItems} value={daemonId || null} onValueChange={(value) => value && onDaemonChange(value)} disabled={machines.length === 0}>
+          <SelectTrigger id={`${id}-machine`} size="sm" className="w-full text-caption"><SelectValue placeholder={t(($) => $.create_project.web.directory_machine_placeholder)} /></SelectTrigger>
+          <SelectContent align="start" alignItemWithTrigger={false}>{machineItems.map((machine) => <SelectItem key={machine.value} value={machine.value} className="text-caption">{machine.label}</SelectItem>)}</SelectContent>
+        </Select>
         {machines.length === 0 && <p role="status" className="text-micro text-muted-foreground">{t(($) => $.create_project.web.directory_no_machines)}</p>}
       </div>
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         <label htmlFor={`${id}-path`} className="text-caption font-medium">{t(($) => $.create_project.web.directory_path)}</label>
-        <Input id={`${id}-path`} value={path} onChange={(event) => onPathChange(event.target.value)}
+        <div className="flex items-center gap-1.5">
+          <Input id={`${id}-path`} value={path} onChange={(event) => onPathChange(event.target.value)}
           placeholder={t(($) => $.create_project.web.directory_path_placeholder)}
           aria-invalid={invalidPath} aria-describedby={`${id}-hint${invalidPath ? ` ${id}-error` : ""}`}
-          className="font-mono text-caption" />
+          className="h-7 text-caption md:text-caption" />
+          <ServerDirectoryBrowser daemonId={daemonId} machineName={machines.find((machine) => machine.daemonId === daemonId)?.name ?? ""} path={isAbsoluteDirectory(path) ? path.trim() : ""} onSelect={onPathChange} />
+        </div>
         <p id={`${id}-hint`} className="text-micro text-muted-foreground">{t(($) => $.create_project.web.directory_path_hint)}</p>
         {invalidPath && <p id={`${id}-error`} role="alert" className="text-micro text-destructive">{t(($) => $.create_project.web.directory_path_absolute)}</p>}
       </div>
-      <LocalDirectoryModeOptions value={mode} onChange={onModeChange} unavailableReason={unavailableReason} />
-      <Button type="button" variant="ghost" size="sm" onClick={onClear}>{t(($) => $.create_project.local_clear)}</Button>
+      <div className="space-y-1.5">
+        <label htmlFor={`${id}-mode`} className="text-caption font-medium">{t(($) => $.create_project.web.directory_mode)}</label>
+        <Select items={modeItems} value={mode} onValueChange={(value) => { if (value === "in_place" || value === "worktree") onModeChange(value); }}>
+          <SelectTrigger id={`${id}-mode`} size="sm" className="w-full text-caption"><SelectValue /></SelectTrigger>
+          <SelectContent align="start" alignItemWithTrigger={false}>{modeItems.map((item) => <SelectItem key={item.value} value={item.value} disabled={item.value === "worktree" && unavailableReason !== undefined} className="text-caption">{item.label}</SelectItem>)}</SelectContent>
+        </Select>
+        <p className="text-micro text-muted-foreground">{mode === "worktree" ? t(($) => $.create_project.web.directory_mode_worktree_hint) : t(($) => $.create_project.web.directory_mode_direct_hint)}</p>
+        {unavailableReason && <p className="text-micro text-muted-foreground">{unavailableReason === "not_git" ? tProjects(($) => $.resources.mode_worktree_needs_git) : tProjects(($) => $.resources.mode_worktree_needs_server_upgrade)}</p>}
+      </div>
+      <div className="flex justify-end border-t pt-2"><Button type="button" variant="ghost" size="xs" onClick={onClear}>{t(($) => $.create_project.local_clear)}</Button></div>
     </div>
   );
 }

@@ -200,7 +200,21 @@
       "directory_path_placeholder": "/home/liumingyuan/projects/app",
       "directory_path_hint": "填写所选机器上已存在且可读写的绝对路径。",
       "directory_path_absolute": "请输入绝对路径。",
-      "directory_no_machines": "没有可用的在线机器，请让运行时所有者共享使用权限。"
+      "directory_no_machines": "没有可用的在线机器，请让运行时所有者共享使用权限。",
+      "directory_browse": "浏览",
+      "directory_browser_title": "在 {{machine}} 上选择文件夹",
+      "directory_browser_root": "浏览根目录",
+      "directory_browser_up": "上一级",
+      "directory_browser_loading": "正在读取文件夹...",
+      "directory_browser_error": "无法读取此目录，请检查路径和访问权限。",
+      "directory_browser_retry": "重试",
+      "directory_browser_search": "搜索文件夹...",
+      "directory_browser_empty": "没有匹配的文件夹。",
+      "directory_browser_root_hint": "请选择项目子目录。",
+      "directory_browser_select": "选择此目录",
+      "directory_mode": "执行方式",
+      "directory_mode_direct_hint": "直接修改此目录，同一时间执行一个任务。",
+      "directory_mode_worktree_hint": "使用独立工作副本，需要 Git 仓库。"
     }
   },
   "create_issue": {

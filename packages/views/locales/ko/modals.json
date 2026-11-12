@@ -200,7 +200,21 @@
       "directory_path_placeholder": "/home/user/projects/app",
       "directory_path_hint": "선택한 머신에 존재하며 쓰기 가능한 절대 경로를 입력하세요.",
       "directory_path_absolute": "절대 경로를 입력하세요.",
-      "directory_no_machines": "사용 가능한 온라인 머신이 없습니다. 런타임 소유자에게 접근 권한 공유를 요청하세요."
+      "directory_no_machines": "사용 가능한 온라인 머신이 없습니다. 런타임 소유자에게 접근 권한 공유를 요청하세요.",
+      "directory_browse": "찾아보기",
+      "directory_browser_title": "{{machine}}에서 폴더 선택",
+      "directory_browser_root": "탐색 루트",
+      "directory_browser_up": "상위 폴더",
+      "directory_browser_loading": "폴더를 읽는 중...",
+      "directory_browser_error": "폴더를 읽을 수 없습니다. 경로와 접근 권한을 확인하세요.",
+      "directory_browser_retry": "다시 시도",
+      "directory_browser_search": "폴더 검색...",
+      "directory_browser_empty": "일치하는 폴더가 없습니다.",
+      "directory_browser_root_hint": "프로젝트 하위 폴더를 선택하세요.",
+      "directory_browser_select": "이 디렉터리 선택",
+      "directory_mode": "실행 방식",
+      "directory_mode_direct_hint": "이 폴더를 직접 수정하며 한 번에 하나씩 실행합니다.",
+      "directory_mode_worktree_hint": "독립된 작업 복사본을 사용하며 Git 저장소가 필요합니다."
     }
   },
   "create_issue": {

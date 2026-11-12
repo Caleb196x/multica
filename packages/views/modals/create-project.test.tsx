@@ -156,6 +156,10 @@ vi.mock("../issues/components/priority-icon", () => ({
   PriorityIcon: () => <span data-testid="priority-icon" />,
 }));
 
+vi.mock("../projects/components/server-directory-browser", () => ({
+  ServerDirectoryBrowser: () => <button type="button">Browse</button>,
+}));
+
 vi.mock("../common/actor-avatar", () => ({
   ActorAvatar: () => <span data-testid="actor-avatar" />,
 }));
@@ -260,10 +264,11 @@ describe("CreateProjectModal", () => {
     renderWithI18n(<CreateProjectModal onClose={vi.fn()} />);
     await user.type(screen.getByPlaceholderText(/project title/i), "Server project");
     await user.click(screen.getByRole("button", { name: "Set working directory" }));
+    await user.click(screen.getByRole("combobox", { name: "Run on" }));
     expect(screen.getAllByRole("option", { name: "server-one" })).toHaveLength(1);
     expect(screen.queryByRole("option", { name: "offline-server" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^create project$/i })).toBeDisabled();
-    await user.selectOptions(screen.getByLabelText("Run on"), "daemon-2");
+    await user.click(screen.getByRole("option", { name: "server-two" }));
     await user.type(screen.getByLabelText("Working directory"), " /home/dev/my-app ");
     await user.click(screen.getByRole("button", { name: /^create project$/i }));
     expect(createProjectMock).toHaveBeenCalledWith(expect.objectContaining({ resources: [{

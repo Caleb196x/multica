@@ -111,6 +111,7 @@ export function runtimeRewriteDestination(
   pathname: string,
   env: RuntimeEnv,
 ): string | undefined {
+  if (pathname === "/api/server-directories") return undefined;
   const docsUrl = resolveDocsUrl(env);
   if (pathname === "/docs") {
     return docsUrl ? appendPath(docsUrl, "/docs") : undefined;

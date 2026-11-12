@@ -201,7 +201,21 @@
       "directory_path_placeholder": "/home/user/projects/app",
       "directory_path_hint": "Use an existing, writable absolute path on the selected machine.",
       "directory_path_absolute": "Enter an absolute path.",
-      "directory_no_machines": "No online machines are available. Ask the runtime owner to share access."
+      "directory_no_machines": "No online machines are available. Ask the runtime owner to share access.",
+      "directory_browse": "Browse",
+      "directory_browser_title": "Choose a folder on {{machine}}",
+      "directory_browser_root": "Browse root",
+      "directory_browser_up": "Parent directory",
+      "directory_browser_loading": "Loading folders...",
+      "directory_browser_error": "Cannot read this folder. Check the path and access permissions.",
+      "directory_browser_retry": "Retry",
+      "directory_browser_search": "Search folders...",
+      "directory_browser_empty": "No matching folders.",
+      "directory_browser_root_hint": "Choose a project subfolder.",
+      "directory_browser_select": "Use this directory",
+      "directory_mode": "Execution mode",
+      "directory_mode_direct_hint": "Edits this folder directly, one run at a time.",
+      "directory_mode_worktree_hint": "Uses an isolated working copy; requires a Git repository."
     }
   },
   "create_issue": {

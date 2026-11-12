@@ -200,7 +200,21 @@
       "directory_path_placeholder": "/home/user/projects/app",
       "directory_path_hint": "選択したマシンに存在する、書き込み可能な絶対パスを指定してください。",
       "directory_path_absolute": "絶対パスを入力してください。",
-      "directory_no_machines": "オンラインのマシンがありません。ランタイムの所有者にアクセスの共有を依頼してください。"
+      "directory_no_machines": "オンラインのマシンがありません。ランタイムの所有者にアクセスの共有を依頼してください。",
+      "directory_browse": "参照",
+      "directory_browser_title": "{{machine}} のフォルダーを選択",
+      "directory_browser_root": "参照ルート",
+      "directory_browser_up": "上の階層",
+      "directory_browser_loading": "フォルダーを読み込み中...",
+      "directory_browser_error": "フォルダーを読み取れません。パスとアクセス権を確認してください。",
+      "directory_browser_retry": "再試行",
+      "directory_browser_search": "フォルダーを検索...",
+      "directory_browser_empty": "一致するフォルダーがありません。",
+      "directory_browser_root_hint": "プロジェクトのサブフォルダーを選択してください。",
+      "directory_browser_select": "このディレクトリを使用",
+      "directory_mode": "実行モード",
+      "directory_mode_direct_hint": "このフォルダーを直接編集し、一度に1件ずつ実行します。",
+      "directory_mode_worktree_hint": "独立した作業コピーを使用します。Git リポジトリが必要です。"
     }
   },
   "create_issue": {
