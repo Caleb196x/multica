@@ -192,7 +192,17 @@
     "lead_chat_private_note": "La discussion vous est privée",
     "create_agent_cta": "Créer un agent",
     "choose_lead_agent_placeholder": "Choisir un Lead Agent...",
-    "lead_agent_offline_hint": "Hors ligne. Vous pouvez laisser un message."
+    "lead_agent_offline_hint": "Hors ligne. Vous pouvez laisser un message.",
+    "web": {
+      "directory_action": "Définir le dossier de travail",
+      "directory_machine": "Machine d’exécution",
+      "directory_machine_placeholder": "Sélectionner une machine",
+      "directory_path": "Dossier de travail",
+      "directory_path_placeholder": "/home/user/projects/app",
+      "directory_path_hint": "Indiquez un chemin absolu existant et accessible en écriture sur la machine choisie.",
+      "directory_path_absolute": "Saisissez un chemin absolu.",
+      "directory_no_machines": "Aucune machine en ligne disponible. Demandez au propriétaire du runtime de partager son accès."
+    }
   },
   "create_issue": {
     "sr_dialog": "Nouvelle tâche",

@@ -188,7 +188,17 @@
     "lead_chat_private_note": "Чат виден только вам",
     "create_agent_cta": "Создать агента",
     "choose_lead_agent_placeholder": "Выберите Lead Agent...",
-    "lead_agent_offline_hint": "Нет подключения. Можно оставить сообщение."
+    "lead_agent_offline_hint": "Нет подключения. Можно оставить сообщение.",
+    "web": {
+      "directory_action": "Задать рабочую папку",
+      "directory_machine": "Машина выполнения",
+      "directory_machine_placeholder": "Выберите машину",
+      "directory_path": "Рабочая папка",
+      "directory_path_placeholder": "/home/user/projects/app",
+      "directory_path_hint": "Укажите существующий абсолютный путь с правом записи на выбранной машине.",
+      "directory_path_absolute": "Введите абсолютный путь.",
+      "directory_no_machines": "Нет доступных машин в сети. Попросите владельца среды предоставить доступ."
+    }
   },
   "create_issue": {
     "sr_dialog": "Новая задача",

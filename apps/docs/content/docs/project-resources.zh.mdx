@@ -48,7 +48,9 @@ import { LocalDirModeDemo } from "@/components/demos/local-dir-mode-demo";
 
 ## 添加本地目录
 
-添加本地目录的界面只在 Desktop 中提供，因为浏览器不能选择电脑上的文件夹。
+在网页版中，新建项目时打开 "..." 菜单，选择 "设置工作目录"，再选择在线运行机器并填写该机器上的绝对路径。目录必须已存在且可读写；运行时会在执行任务前检查它。可以选择原地执行或为 Git 仓库使用独立 worktree。
+
+Desktop 也可以通过文件夹选择器关联本机目录：
 
 <Callout type="warning">
 **这是特殊情况下的选项，不要因为方便就选它。** `local_directory` 是给那些"不得不这么开发"的人准备的，典型是一个 checkout 就几十 GB 的游戏项目，不可能每来一次运行就重新 clone 一份。

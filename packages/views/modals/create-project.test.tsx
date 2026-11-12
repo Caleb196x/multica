@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithI18n } from "../test/i18n";
@@ -9,6 +9,7 @@ const longRepoUrl =
 const apiRepoUrl = "https://github.com/multica-ai/api";
 const apiRepoDescription = "API and daemon runtime";
 const webRepoUrl = "https://github.com/multica-ai/web";
+let directoryRuntimes: Array<Record<string, unknown>> = [];
 
 vi.mock("@multica/core/auth", () => ({
   useAuthStore: Object.assign(
@@ -19,7 +20,9 @@ vi.mock("@multica/core/auth", () => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
-  useQuery: () => ({ data: [] }),
+  useQuery: (options: { queryKey?: unknown[] }) => ({
+    data: options.queryKey?.[0] === "runtimes" ? directoryRuntimes : [],
+  }),
   // The modal now reads the runtime list to gate worktree mode, and
   // runtimeListOptions builds its descriptor with queryOptions.
   queryOptions: (options: unknown) => options,
@@ -244,6 +247,59 @@ vi.mock("sonner", () => ({
 import { CreateProjectModal } from "./create-project";
 
 describe("CreateProjectModal", () => {
+  beforeEach(() => { directoryRuntimes = []; createProjectMock.mockClear(); });
+
+  it("creates a web project with a working directory bound to the selected machine", async () => {
+    directoryRuntimes = [
+      { daemon_id: "daemon-1", device_info: "server-one · codex", name: "Codex", runtime_mode: "local", status: "online" },
+      { daemon_id: "daemon-1", device_info: "server-one · kimi", name: "Kimi", runtime_mode: "local", status: "online" },
+      { daemon_id: "daemon-2", device_info: "server-two · codex", name: "Codex", runtime_mode: "local", status: "online" },
+      { daemon_id: "offline", device_info: "offline-server", runtime_mode: "local", status: "offline" },
+    ];
+    const user = userEvent.setup();
+    renderWithI18n(<CreateProjectModal onClose={vi.fn()} />);
+    await user.type(screen.getByPlaceholderText(/project title/i), "Server project");
+    await user.click(screen.getByRole("button", { name: "Set working directory" }));
+    expect(screen.getAllByRole("option", { name: "server-one" })).toHaveLength(1);
+    expect(screen.queryByRole("option", { name: "offline-server" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^create project$/i })).toBeDisabled();
+    await user.selectOptions(screen.getByLabelText("Run on"), "daemon-2");
+    await user.type(screen.getByLabelText("Working directory"), " /home/dev/my-app ");
+    await user.click(screen.getByRole("button", { name: /^create project$/i }));
+    expect(createProjectMock).toHaveBeenCalledWith(expect.objectContaining({ resources: [{
+      resource_type: "local_directory",
+      resource_ref: { local_path: "/home/dev/my-app", daemon_id: "daemon-2", label: "my-app", execution_mode: "in_place" },
+    }] }));
+  });
+
+  it("rejects relative directories on both button and keyboard submission", async () => {
+    directoryRuntimes = [{ daemon_id: "daemon-1", device_info: "server-one", name: "Codex", runtime_mode: "local", status: "online" }];
+    const user = userEvent.setup();
+    renderWithI18n(<CreateProjectModal onClose={vi.fn()} />);
+    const title = screen.getByPlaceholderText(/project title/i);
+    await user.type(title, "Server project");
+    await user.click(screen.getByRole("button", { name: "Set working directory" }));
+    await user.type(screen.getByLabelText("Working directory"), "relative/path");
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter an absolute path.");
+    expect(screen.getByRole("button", { name: /^create project$/i })).toBeDisabled();
+    await user.type(title, "{Enter}");
+    expect(createProjectMock).not.toHaveBeenCalled();
+  });
+
+  it("never silently drops a directory binding when no machine is available", async () => {
+    const user = userEvent.setup();
+    renderWithI18n(<CreateProjectModal onClose={vi.fn()} />);
+    await user.type(screen.getByPlaceholderText(/project title/i), "Server project");
+    await user.click(screen.getByRole("button", { name: "Set working directory" }));
+    await user.type(screen.getByLabelText("Working directory"), "/home/dev/my-app");
+    expect(screen.getByLabelText("Run on")).toBeDisabled();
+    expect(screen.getByRole("status")).toHaveTextContent("No online machines");
+    expect(screen.getByRole("button", { name: /^create project$/i })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: /^clear$/i }));
+    await user.click(screen.getByRole("button", { name: /^create project$/i }));
+    expect(createProjectMock).toHaveBeenCalledWith(expect.objectContaining({ resources: undefined }));
+  });
+
   it("exposes full repository URLs in the repository picker", () => {
     render(<CreateProjectModal onClose={vi.fn()} />);
 

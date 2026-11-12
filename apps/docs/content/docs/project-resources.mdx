@@ -48,7 +48,9 @@ For large monorepos, you can configure optional Git cone-mode sparse checkout (`
 
 ## Add a local directory
 
-The UI for adding a local directory is Desktop-only, because browsers cannot pick folders on your computer.
+In the web app's project creation dialog, open the "..." menu and choose "Set working directory". Select an online machine and enter an absolute path on that machine. The directory must already exist and be writable; the runtime checks it before executing a task. Choose direct editing or an isolated worktree for Git repositories.
+
+Desktop also supports choosing a local folder with its directory picker:
 
 <Callout type="warning">
 **This is for special cases; do not pick it just because it is convenient.** `local_directory` exists for people who have no other option — the canonical case is a game project whose checkout is tens of gigabytes, where re-cloning per run is simply not viable.

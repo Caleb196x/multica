@@ -191,7 +191,17 @@
     "lead_chat_private_note": "채팅은 본인만 볼 수 있습니다",
     "create_agent_cta": "Agent 만들기",
     "choose_lead_agent_placeholder": "Lead Agent 선택...",
-    "lead_agent_offline_hint": "오프라인입니다. 메시지를 남길 수 있습니다."
+    "lead_agent_offline_hint": "오프라인입니다. 메시지를 남길 수 있습니다.",
+    "web": {
+      "directory_action": "작업 디렉터리 설정",
+      "directory_machine": "실행 머신",
+      "directory_machine_placeholder": "머신 선택",
+      "directory_path": "작업 디렉터리",
+      "directory_path_placeholder": "/home/user/projects/app",
+      "directory_path_hint": "선택한 머신에 존재하며 쓰기 가능한 절대 경로를 입력하세요.",
+      "directory_path_absolute": "절대 경로를 입력하세요.",
+      "directory_no_machines": "사용 가능한 온라인 머신이 없습니다. 런타임 소유자에게 접근 권한 공유를 요청하세요."
+    }
   },
   "create_issue": {
     "sr_dialog": "새 태스크",

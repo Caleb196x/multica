@@ -191,7 +191,17 @@
     "lead_chat_private_note": "對話僅你可見",
     "create_agent_cta": "建立 Agent",
     "choose_lead_agent_placeholder": "選擇 Lead Agent...",
-    "lead_agent_offline_hint": "目前離線，可以先留言。"
+    "lead_agent_offline_hint": "目前離線，可以先留言。",
+    "web": {
+      "directory_action": "設定工作目錄",
+      "directory_machine": "執行機器",
+      "directory_machine_placeholder": "選擇執行機器",
+      "directory_path": "工作目錄",
+      "directory_path_placeholder": "/home/user/projects/app",
+      "directory_path_hint": "填寫所選機器上已存在且可讀寫的絕對路徑。",
+      "directory_path_absolute": "請輸入絕對路徑。",
+      "directory_no_machines": "沒有可用的線上機器，請讓執行環境擁有者共用使用權限。"
+    }
   },
   "create_issue": {
     "sr_dialog": "新建任務",

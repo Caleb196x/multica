@@ -167,7 +167,17 @@
     "lead_chat_private_note": "El chat es privado para ti",
     "create_agent_cta": "Crear agente",
     "choose_lead_agent_placeholder": "Elegir un Lead Agent...",
-    "lead_agent_offline_hint": "Sin conexión. Puedes dejar un mensaje."
+    "lead_agent_offline_hint": "Sin conexión. Puedes dejar un mensaje.",
+    "web": {
+      "directory_action": "Configurar directorio de trabajo",
+      "directory_machine": "Máquina de ejecución",
+      "directory_machine_placeholder": "Seleccionar una máquina",
+      "directory_path": "Directorio de trabajo",
+      "directory_path_placeholder": "/home/user/projects/app",
+      "directory_path_hint": "Indica una ruta absoluta existente y con permiso de escritura en la máquina seleccionada.",
+      "directory_path_absolute": "Introduce una ruta absoluta.",
+      "directory_no_machines": "No hay máquinas en línea disponibles. Pide al propietario del entorno que comparta el acceso."
+    }
   },
   "create_issue": {
     "sr_dialog": "Nueva tarea",

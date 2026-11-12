@@ -191,7 +191,17 @@
     "lead_chat_private_note": "チャットはあなた専用です",
     "create_agent_cta": "Agent を作成",
     "choose_lead_agent_placeholder": "Lead Agent を選択...",
-    "lead_agent_offline_hint": "オフラインです。メッセージを残せます。"
+    "lead_agent_offline_hint": "オフラインです。メッセージを残せます。",
+    "web": {
+      "directory_action": "作業ディレクトリを設定",
+      "directory_machine": "実行マシン",
+      "directory_machine_placeholder": "マシンを選択",
+      "directory_path": "作業ディレクトリ",
+      "directory_path_placeholder": "/home/user/projects/app",
+      "directory_path_hint": "選択したマシンに存在する、書き込み可能な絶対パスを指定してください。",
+      "directory_path_absolute": "絶対パスを入力してください。",
+      "directory_no_machines": "オンラインのマシンがありません。ランタイムの所有者にアクセスの共有を依頼してください。"
+    }
   },
   "create_issue": {
     "sr_dialog": "新規タスク",

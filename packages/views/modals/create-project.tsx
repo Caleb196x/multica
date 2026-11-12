@@ -96,6 +96,7 @@ import { useConfigStore } from "@multica/core/config";
 import type { LocalDirectoryExecutionMode } from "@multica/core/types";
 import { LocalDirectoryModeOptions } from "../projects/components/local-directory-mode-options";
 import { getProjectFoldersExtension, useProjectFolders } from "../extensions";
+import { directoryMachines, isAbsoluteDirectory, ServerDirectoryFields } from "../projects/components/server-directory-fields";
 
 /**
  * Builds the resource_ref for a local directory attached during project
@@ -259,8 +260,8 @@ export function CreateProjectModal({
   // working directory — never both. Mode is the source of truth for what
   // gets persisted on submit; switching mode does NOT clear the other
   // side's stash, so toggling back and forth restores the user's prior
-  // selection. Only the mode-matching side is sent to the API. Local mode
-  // is hidden entirely on web (no daemon to bind the path to).
+  // selection. Only the mode-matching side is sent to the API. Desktop binds
+  // its local daemon; web binds an explicitly selected connected machine.
   const desktop = isDesktopShell();
   const daemonStatus = useLocalDaemonStatus();
   const [sourceMode, setSourceMode] = useState<"repos" | "local">(() => draft.sourceMode ?? "repos");
@@ -286,6 +287,13 @@ export function CreateProjectModal({
   // same call that creates the project, so an un-caught rejection would fail the
   // whole creation — check up front and disable the option instead.
   const { data: runtimes = [] } = useQuery(runtimeListOptions(wsId));
+  const machines = directoryMachines(runtimes);
+  const [serverDaemonId, setServerDaemonId] = useState<string | null>(null);
+  const selectedMachine = machines.find((machine) => machine.daemonId === serverDaemonId)
+    ?? (serverDaemonId === null && machines.length === 1 ? machines[0] : undefined);
+  const localDaemonId = desktop ? daemonStatus.daemonId : selectedMachine?.daemonId;
+  const invalidServerDirectory = !desktop && sourceMode === "local" &&
+    (!selectedLocalPath?.trim() || !isAbsoluteDirectory(selectedLocalPath) || !localDaemonId);
   // Capability, not version: a dev-built daemon reports a git-describe string
   // that the version floor exempts, so the version check passed for a binary
   // with no worktree implementation (MUL-5707). A backend too old to record the
@@ -295,7 +303,7 @@ export function CreateProjectModal({
   // create path, and rejects with a message the modal surfaces.
   const localAdvertisesWorktree = runtimeAdvertisesLocalWorktree(
     runtimes,
-    daemonStatus.daemonId,
+    localDaemonId ?? null,
   );
   // One declared boolean from the live server. Servers older than the worktree
   // save gate drop execution_mode and answer 201, so "the backend will check"
@@ -444,6 +452,7 @@ export function CreateProjectModal({
     // directly, so a disabled button alone leaves the keyboard path open.
     if (!titleRef.current.trim() || submitting) return;
     if (workbenchEnabled && (!selectedLeadOption || leadAgentPopoverOpen)) return;
+    if (invalidServerDirectory) return;
     if (sourceMode === "repos" && hasRejectedRepoRef) return;
     // `sourceMode` decides which side's stash gets persisted — the other
     // side is silently dropped, so repos picked then abandoned for local
@@ -464,14 +473,14 @@ export function CreateProjectModal({
     } else if (
       sourceMode === "local" &&
       selectedLocalPath &&
-      daemonStatus.daemonId
+      localDaemonId
     ) {
       resources = [
         {
           resource_type: "local_directory" as const,
           resource_ref: buildLocalDirectoryResourceRef({
-            localPath: selectedLocalPath,
-            daemonId: daemonStatus.daemonId,
+            localPath: selectedLocalPath.trim(),
+            daemonId: localDaemonId,
             label: selectedLocalLabel,
             mode: effectiveLocalMode,
           }),
@@ -754,6 +763,21 @@ export function CreateProjectModal({
             </div>
           )}
         </>
+      ) : !desktop ? (
+        <ServerDirectoryFields
+          machines={machines}
+          daemonId={localDaemonId ?? ""}
+          path={selectedLocalPath ?? ""}
+          mode={effectiveLocalMode}
+          unavailableReason={worktreeUnavailableReason}
+          onDaemonChange={setServerDaemonId}
+          onPathChange={(path) => {
+            setSelectedLocalPath(path || null);
+            setSelectedLocalLabel(path.trim().replace(/[\\/]+$/, "").split(/[\\/]/).pop() || null);
+          }}
+          onModeChange={setLocalMode}
+          onClear={() => { clearLocalDirectory(); setSourceMode("repos"); setRepoPopoverOpen(false); }}
+        />
       ) : (
         <>
           <div className="text-caption font-medium text-muted-foreground">
@@ -1614,13 +1638,13 @@ export function CreateProjectModal({
                 }
               />
             )}
-            <PopoverContent side="top" align="start" className="w-72 p-2 space-y-2" finalFocus={hasSource ? undefined : moreOptionsRef}>
+            <PopoverContent side="top" align="start" className={cn("p-2 space-y-2", sourceMode === "local" && !desktop ? "w-96 max-w-[calc(100vw-2rem)]" : "w-72")} finalFocus={hasSource ? undefined : moreOptionsRef}>
               {sourcePopoverBody}
             </PopoverContent>
           </Popover>
 
           {/* Keep overflow last in the wrap flow while any property is unset. */}
-          {(!hasLead || !hasSource || !startDate || !dueDate) && (
+          {(!desktop || !hasLead || !hasSource || !startDate || !dueDate) && (
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
@@ -1636,10 +1660,16 @@ export function CreateProjectModal({
                     {t(($) => $.create_project.lead)}
                   </DropdownMenuItem>
                 )}
-                {!hasSource && (
-                  <DropdownMenuItem onClick={() => setRepoPopoverOpen(true)}>
-                    {sourceMode === "local" ? <FolderOpen className="size-3.5" /> : <GithubIcon className="size-3.5" />}
-                    {sourceMode === "local" ? t(($) => $.create_project.source_pill_local) : t(($) => $.create_project.repos_pill)}
+                {(!hasSource || (!desktop && sourceMode === "local")) && (
+                  <DropdownMenuItem onClick={() => { if (!desktop) handleSourceModeChange("repos"); setRepoPopoverOpen(true); }}>
+                    {desktop && sourceMode === "local" ? <FolderOpen className="size-3.5" /> : <GithubIcon className="size-3.5" />}
+                    {desktop && sourceMode === "local" ? t(($) => $.create_project.source_pill_local) : t(($) => $.create_project.repos_pill)}
+                  </DropdownMenuItem>
+                )}
+                {!desktop && (
+                  <DropdownMenuItem onClick={() => { handleSourceModeChange("local"); setRepoPopoverOpen(true); }}>
+                    <FolderOpen className="size-3.5" />
+                    {t(($) => $.create_project.web.directory_action)}
                   </DropdownMenuItem>
                 )}
                 {!dueDate && (
@@ -1668,6 +1698,7 @@ export function CreateProjectModal({
             disabled={
               !hasTitle ||
               submitting ||
+              invalidServerDirectory ||
               (sourceMode === "repos" && hasRejectedRepoRef)
             }
             className="shrink-0"

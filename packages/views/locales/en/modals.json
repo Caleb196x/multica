@@ -192,7 +192,17 @@
     "lead_chat_private_note": "Chat is private to you",
     "create_agent_cta": "Create agent",
     "choose_lead_agent_placeholder": "Choose a Lead Agent...",
-    "lead_agent_offline_hint": "Offline. You can leave a message."
+    "lead_agent_offline_hint": "Offline. You can leave a message.",
+    "web": {
+      "directory_action": "Set working directory",
+      "directory_machine": "Run on",
+      "directory_machine_placeholder": "Select a machine",
+      "directory_path": "Working directory",
+      "directory_path_placeholder": "/home/user/projects/app",
+      "directory_path_hint": "Use an existing, writable absolute path on the selected machine.",
+      "directory_path_absolute": "Enter an absolute path.",
+      "directory_no_machines": "No online machines are available. Ask the runtime owner to share access."
+    }
   },
   "create_issue": {
     "sr_dialog": "New issue",
