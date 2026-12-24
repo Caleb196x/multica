@@ -584,6 +584,8 @@
     "prop_start_date": "開始日",
     "prop_due_date": "期限",
     "prop_project": "プロジェクト",
+    "prop_prerequisites": "先行タスク",
+    "prerequisite_cycle": "循環依存になるため追加できません。",
     "prop_labels": "ラベル",
     "activity_section": "アクティビティ",
     "subscribe": "購読",

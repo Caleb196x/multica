@@ -1207,6 +1207,12 @@ describe("ApiClient schema fallback", () => {
     });
   });
 
+  it("rejects malformed prerequisite entries", async () => {
+    stubFetchJson([{ id: "incomplete" }]);
+    const client = new ApiClient("https://api.example.test");
+    expect(await client.listIssuePrerequisites("issue-1")).toEqual([]);
+  });
+
   describe("listChildIssues", () => {
     it("returns { issues: [] } when the issues field is missing", async () => {
       stubFetchJson({});

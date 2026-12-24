@@ -584,6 +584,8 @@
     "prop_start_date": "시작일",
     "prop_due_date": "마감일",
     "prop_project": "프로젝트",
+    "prop_prerequisites": "선행 태스크",
+    "prerequisite_cycle": "순환 의존성이 생겨 추가할 수 없습니다.",
     "prop_labels": "라벨",
     "activity_section": "활동",
     "subscribe": "구독",

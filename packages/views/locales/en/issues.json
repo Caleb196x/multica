@@ -594,6 +594,8 @@
     "prop_start_date": "Start date",
     "prop_due_date": "Due date",
     "prop_project": "Project",
+    "prop_prerequisites": "Prerequisites",
+    "prerequisite_cycle": "This would create a circular dependency.",
     "prop_labels": "Labels",
     "activity_section": "Activity",
     "subscribe": "Subscribe",

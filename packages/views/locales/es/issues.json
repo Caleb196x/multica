@@ -558,6 +558,8 @@
     "prop_start_date": "Fecha de inicio",
     "prop_due_date": "Fecha de entrega",
     "prop_project": "Proyecto",
+    "prop_prerequisites": "Tareas previas",
+    "prerequisite_cycle": "Esto crearía una dependencia circular.",
     "prop_labels": "Etiquetas",
     "activity_section": "Actividad",
     "subscribe": "Suscribirse",

@@ -397,6 +397,7 @@ import {
   StartMikaOnboardingResponseSchema,
   ChildIssuesResponseSchema,
   IssueTreeResponseSchema,
+  IssuePrerequisitesSchema,
   IssueDuplicatesResponseSchema,
   ChildIssueProgressResponseSchema,
   CommentsListSchema,
@@ -2653,6 +2654,19 @@ export class ApiClient {
       { duplicate_of: null, duplicates: [] },
       { endpoint: "GET /api/issues/:id/duplicates" },
     );
+  }
+
+  async listIssuePrerequisites(id: string): Promise<Pick<Issue, "id" | "identifier" | "title" | "status">[]> {
+    const raw = await this.fetch<unknown>(`/api/issues/${id}/prerequisites`);
+    return parseWithFallback(raw, IssuePrerequisitesSchema, [], {
+      endpoint: "GET /api/issues/:id/prerequisites",
+    });
+  }
+
+  async setIssuePrerequisite(id: string, prerequisiteId: string, selected: boolean) {
+    await this.fetch<void>(`/api/issues/${id}/prerequisites/${prerequisiteId}`, {
+      method: selected ? "PUT" : "DELETE",
+    });
   }
 
   async listChildIssues(id: string): Promise<{ issues: Issue[] }> {

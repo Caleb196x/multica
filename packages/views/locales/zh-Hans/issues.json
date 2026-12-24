@@ -584,6 +584,8 @@
     "prop_start_date": "开始日期",
     "prop_due_date": "截止日期",
     "prop_project": "项目",
+    "prop_prerequisites": "前置任务",
+    "prerequisite_cycle": "无法添加，会形成循环依赖。",
     "prop_labels": "标签",
     "activity_section": "动态",
     "subscribe": "订阅",

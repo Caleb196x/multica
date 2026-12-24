@@ -13,10 +13,11 @@ import { I18nProvider } from "@multica/core/i18n/react";
 import enAgents from "../locales/en/agents.json";
 import enCommon from "../locales/en/common.json";
 import enInbox from "../locales/en/inbox.json";
+import enModals from "../locales/en/modals.json";
 import enIssues from "../locales/en/issues.json";
 import { useIssueSidebarSectionsStore } from "@multica/core/issues/stores/issue-sidebar-sections-store";
 
-export const TEST_RESOURCES = { en: { agents: enAgents, common: enCommon, inbox: enInbox, issues: enIssues } };
+export const TEST_RESOURCES = { en: { agents: enAgents, common: enCommon, inbox: enInbox, issues: enIssues, modals: enModals } };
 
 const mockViewport = vi.hoisted(() => ({ isMobile: false }));
 const mockSidebarPanel = vi.hoisted(() => ({ collapsed: false }));
@@ -354,6 +355,7 @@ export interface IssueDetailMockApi {
   listTasksByIssue: Mock;
   rerunIssue: Mock;
   listTaskMessages: Mock;
+  listIssuePrerequisites: Mock;
   listChildIssues: Mock;
   getIssueTree: Mock;
   getChildIssueProgress: Mock;
@@ -399,6 +401,7 @@ const mockApiObj: IssueDetailMockApi = vi.hoisted(() => ({
   listTasksByIssue: vi.fn().mockResolvedValue([]),
   rerunIssue: vi.fn(),
   listTaskMessages: vi.fn().mockResolvedValue([]),
+  listIssuePrerequisites: vi.fn().mockResolvedValue([]),
   listChildIssues: vi.fn().mockResolvedValue({ issues: [] }),
   getIssueTree: vi.fn().mockResolvedValue({ root_id: "issue-1", current_id: "issue-1", nodes: [], truncated: false }),
   getChildIssueProgress: vi.fn().mockResolvedValue({ progress: [] }),

@@ -864,6 +864,13 @@ describe("IssueDetail (shared)", () => {
     expect(screen.queryByRole("button", { name: "Add" })).not.toBeInTheDocument();
   });
 
+  it("opens the existing issue search when adding Prerequisites", async () => {
+    renderIssueDetail();
+    fireEvent.click(await screen.findByRole("button", { name: "Add" }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Prerequisites" }));
+    expect(await screen.findByPlaceholderText("Search issues...")).toBeVisible();
+  });
+
   it("adds an optional field from the add row and closes its menu", async () => {
     renderIssueDetail();
     fireEvent.click(await screen.findByRole("button", { name: "Add" }));

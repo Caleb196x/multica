@@ -93,6 +93,7 @@ export type WSEventType =
   | "label:created"
   | "label:updated"
   | "label:deleted"
+  | "issue_prerequisites:changed"
   | "issue_labels:changed"
   | "issue_unread:changed"
   | "app_request:changed"
@@ -752,6 +753,7 @@ export interface WSEventPayloadMap {
   "issue:updated": IssueUpdatedPayload;
   "issue:deleted": IssueDeletedPayload;
   "issue_attachments:changed": IssueAttachmentsChangedPayload;
+  "issue_prerequisites:changed": { issue_id: string };
   "issue_labels:changed": IssueLabelsChangedPayload;
   "issue_unread:changed": IssueUnreadChangedPayload;
   "issue_properties:changed": IssuePropertiesChangedPayload;

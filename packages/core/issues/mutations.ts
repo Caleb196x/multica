@@ -2039,3 +2039,12 @@ export function useReassignQueuedIssueRun(issueId: string) {
     },
   });
 }
+
+export function useSetIssuePrerequisite(wsId: string, id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ prerequisiteId, selected }: { prerequisiteId: string; selected: boolean }) =>
+      api.setIssuePrerequisite(id, prerequisiteId, selected),
+    onSuccess: () => qc.invalidateQueries({ queryKey: issueKeys.prerequisites(wsId, id) }),
+  });
+}

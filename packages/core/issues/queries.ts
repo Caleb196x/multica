@@ -220,6 +220,9 @@ export const issueKeys = {
   /** Resolve a bare issue identifier (e.g. "MUL-123") to an issue. */
   identifier: (wsId: string, identifier: string) =>
     [...issueKeys.all(wsId), "identifier", identifier] as const,
+  prerequisitesAll: (wsId: string) => [...issueKeys.all(wsId), "prerequisites"] as const,
+  prerequisites: (wsId: string, id: string) =>
+    [...issueKeys.prerequisitesAll(wsId), id] as const,
   /** Prefix for every per-issue duplicate-relation query in a workspace. */
   duplicatesAll: (wsId: string) =>
     [...issueKeys.all(wsId), "duplicates"] as const,
@@ -657,6 +660,14 @@ export function issueDuplicatesOptions(wsId: string, id: string) {
   return queryOptions({
     queryKey: issueKeys.duplicates(wsId, id),
     queryFn: () => api.listIssueDuplicates(id),
+  });
+}
+
+export function issuePrerequisitesOptions(wsId: string, id: string) {
+  return queryOptions({
+    queryKey: issueKeys.prerequisites(wsId, id),
+    queryFn: () => api.listIssuePrerequisites(id),
+    enabled: !!wsId && !!id,
   });
 }
 

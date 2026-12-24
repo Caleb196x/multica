@@ -36,6 +36,7 @@ import {
   MoreHorizontal,
   Plus,
   SlidersHorizontal,
+  Link2,
   Tag,
   Users,
   ArrowUpRight,
@@ -102,6 +103,7 @@ import { StagePicker, maxSiblingStage } from "./pickers/stage-picker";
 import { StartDatePicker } from "./pickers/start-date-picker";
 import { DueDatePicker } from "./pickers/due-date-picker";
 import { AssigneePicker } from "./pickers/assignee-picker";
+import { PrerequisitePicker } from "./pickers/prerequisite-picker";
 import { LabelPicker } from "./pickers/label-picker";
 import { CustomPropertyValueEditor, CustomPropertyValueDisplay } from "./pickers/custom-property-picker";
 import { Switch } from "@multica/ui/components/ui/switch";
@@ -202,7 +204,7 @@ import {
 import { useRecentContextStore } from "@multica/core/chat";
 import { useRegisterCommandBarContext } from "../../search/register-context";
 import { useModalStore } from "@multica/core/modals";
-import { issueListOptions, issueDetailOptions, issueIdentifierOptions, childIssuesOptions, childIssueProgressOptions, issueAttachmentsOptions } from "@multica/core/issues/queries";
+import { issueListOptions, issuePrerequisitesOptions, issueDetailOptions, issueIdentifierOptions, childIssuesOptions, childIssueProgressOptions, issueAttachmentsOptions } from "@multica/core/issues/queries";
 import { projectDetailOptions, projectListOptions } from "@multica/core/projects/queries";
 import { ProjectIcon } from "../../projects/components/project-icon";
 import { propertyListOptions } from "@multica/core/properties";
@@ -469,12 +471,13 @@ const EMPTY_PROPERTIES: IssueProperty[] = [];
 /** The sidebar sections a guest gets: read-only facts about the issue itself. */
 const GUEST_SIDEBAR_SECTIONS = new Set<IssueSidebarSection>(["properties", "deliverables"]);
 
-const OPTIONAL_PROP_KEYS = ["project", "priority", "stage", "start_date", "due_date", "labels"] as const;
+const OPTIONAL_PROP_KEYS = ["project", "priority", "stage", "start_date", "due_date", "labels", "prerequisites"] as const;
 type OptionalPropKey = (typeof OPTIONAL_PROP_KEYS)[number];
 
 function isOptionalPropSet(
   issue: Issue,
   key: OptionalPropKey,
+  prerequisiteCount: number,
   attachedLabelsCount: number,
 ): boolean {
   switch (key) {
@@ -488,6 +491,8 @@ function isOptionalPropSet(
       return !!issue.start_date;
     case "due_date":
       return !!issue.due_date;
+    case "prerequisites":
+      return prerequisiteCount > 0;
     case "labels":
       return attachedLabelsCount > 0;
   }
@@ -3959,6 +3964,8 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
   const pageMenu = useIssuePageMenu();
 
   const attachedLabelsCount = issue?.labels?.length ?? 0;
+  const prerequisites = useQuery(issuePrerequisitesOptions(wsId, guest ? "" : issue?.id ?? ""));
+  const prerequisiteCount = prerequisites.data?.length ?? 0;
 
   // Custom property catalog. Includes archived definitions: an issue can
   // still carry a value written before the archive, and that row must stay
@@ -3984,8 +3991,8 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
   // The collapsible measures its content on mount. Include populated
   // fields in the first render, before it can measure a shorter grid.
   const populatedOptionalProps = useMemo(
-    () => issue ? OPTIONAL_PROP_KEYS.filter((key) => isOptionalPropSet(issue, key, attachedLabelsCount)) : [],
-    [issue, attachedLabelsCount],
+    () => issue ? OPTIONAL_PROP_KEYS.filter((key) => isOptionalPropSet(issue, key, prerequisiteCount, attachedLabelsCount)) : [],
+    [issue, prerequisiteCount, attachedLabelsCount],
   );
   const visibleOptionalProps = new Set([...sessionOptionalProps, ...populatedOptionalProps]);
 
@@ -4190,6 +4197,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
     stage: { label: t(($) => $.detail.prop_stage), icon: <Milestone className="size-3.5" /> },
     start_date: { label: t(($) => $.detail.prop_start_date), icon: <CalendarClock className="size-3.5" /> },
     due_date: { label: t(($) => $.detail.prop_due_date), icon: <CalendarDays className="size-3.5" /> },
+    prerequisites: { label: t(($) => $.detail.prop_prerequisites), icon: <Link2 className="size-3.5" /> },
     labels: { label: t(($) => $.detail.prop_labels), icon: <Tag className="size-3.5" /> },
   };
   // Each option leads with the icon the resulting row or picker uses.
@@ -4335,6 +4343,18 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                 issue={issue}
                 align="start"
                 defaultOpen={autoOpenProp === "labels"}
+              />
+            </PropRow>
+          )}
+
+          {(visibleOptionalProps.has("prerequisites") || prerequisites.isError) && (
+            <PropRow label={t(($) => $.detail.prop_prerequisites)}>
+              <PrerequisitePicker
+                key={issue.id}
+                wsId={wsId}
+                issueId={issue.id}
+                issues={allIssues}
+                defaultOpen={autoOpenProp === "prerequisites"}
               />
             </PropRow>
           )}

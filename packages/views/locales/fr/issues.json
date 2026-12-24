@@ -594,6 +594,8 @@
     "prop_start_date": "Date de début",
     "prop_due_date": "Date d'échéance",
     "prop_project": "Projet",
+    "prop_prerequisites": "Tâches préalables",
+    "prerequisite_cycle": "Cet ajout créerait une dépendance circulaire.",
     "prop_labels": "Étiquettes",
     "activity_section": "Activité",
     "subscribe": "S'abonner",

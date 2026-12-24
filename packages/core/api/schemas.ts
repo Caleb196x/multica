@@ -2478,6 +2478,9 @@ export const IssueTreeResponseSchema = z
     max_depth: z.number().int().positive().optional().catch(undefined),
   })
   .loose();
+export const IssuePrerequisitesSchema = z.array(
+  z.object({ id: z.string(), identifier: z.string(), title: z.string(), status: z.string() }),
+);
 
 export const IssueDuplicatesResponseSchema = z.object({
   duplicate_of: IssueSchema.nullable().default(null),

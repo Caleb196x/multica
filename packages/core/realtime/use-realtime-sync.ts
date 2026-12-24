@@ -146,6 +146,7 @@ import type {
   IssueUpdatedPayload,
   IssueCreatedPayload,
   IssueDeletedPayload,
+  WSEventPayload,
   IssueAttachmentsChangedPayload,
   IssueLabelsChangedPayload,
   IssueUnreadChangedPayload,
@@ -1407,7 +1408,7 @@ export function useRealtimeSync(
     // Event types handled by specific handlers below -- skip generic refresh
     const specificEvents = new Set([
       "workspace:updated",
-      "issue:updated", "issue:created", "issue:deleted", "issue_attachments:changed", "issue_labels:changed", "issue_unread:changed", "issue_metadata:changed", "issue_properties:changed", "property:created", "property:updated", "inbox:new",
+      "issue:updated", "issue:created", "issue:deleted", "issue_attachments:changed", "issue_prerequisites:changed", "issue_labels:changed", "issue_unread:changed", "issue_metadata:changed", "issue_properties:changed", "property:created", "property:updated", "inbox:new",
       "environment:changed",
       "pull_request:linked", "pull_request:updated", "pull_request:unlinked",
       "comment:created", "comment:updated", "comment:deleted",
@@ -1683,6 +1684,11 @@ export function useRealtimeSync(
       }
       markForCoalescedRefresh(qc, wsId, filters);
     });
+    const refreshPrerequisites = (wsId: string, id: string) =>
+      qc.invalidateQueries({
+        queryKey: issueKeys.prerequisitesAll(wsId),
+        predicate: ({ state }) => Array.isArray(state.data) && state.data.some((item) => item.id === id),
+      });
 
     const unsubIssueUpdated = ws.on("issue:updated", (p) => {
       const payload = p as IssueUpdatedPayload;
@@ -1739,6 +1745,9 @@ export function useRealtimeSync(
           scheduleWorkingAgentRefresh(wsId);
         }
         refreshRelationsAfterIssueUpdated(qc, wsId, payload);
+        if (payload.title_changed || payload.project_changed) {
+          void refreshPrerequisites(wsId, issue.id);
+        }
         onIssueUpdated(qc, wsId, issue, {
           assigneeChanged: payload.assignee_changed,
           statusChanged: payload.status_changed,
@@ -1787,6 +1796,7 @@ export function useRealtimeSync(
       const wsId = getCurrentWsId();
       if (wsId) {
         refreshRelationsAfterIssueDeleted(qc, wsId, issue_id);
+        void refreshPrerequisites(wsId, issue_id);
         onIssueDeleted(qc, wsId, issue_id);
         void onInboxIssueDeleted(qc, wsId, issue_id);
         debouncedRefresh(`issue-waiting-summaries:${wsId}`, () => {
@@ -1795,6 +1805,11 @@ export function useRealtimeSync(
       }
     });
 
+    const unsubPrerequisites = ws.on("issue_prerequisites:changed", (p) => {
+      const { issue_id } = p as WSEventPayload<"issue_prerequisites:changed">;
+      const wsId = getCurrentWsId();
+      if (wsId && issue_id) qc.invalidateQueries({ queryKey: issueKeys.prerequisites(wsId, issue_id) });
+    });
     const unsubIssueLabelsChanged = ws.on("issue_labels:changed", (p) => {
       const { issue_id, labels, issue_revision } = p as IssueLabelsChangedPayload;
       if (!issue_id) return;
@@ -2749,6 +2764,7 @@ export function useRealtimeSync(
       unsubIssueAttachmentsChanged();
       unsubEnvironmentChanged();
       for (const unsub of unsubPullRequestEvents) unsub();
+      unsubPrerequisites();
       unsubIssueLabelsChanged();
       unsubIssueUnreadChanged();
       unsubIssueMetadataChanged();

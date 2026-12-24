@@ -608,6 +608,8 @@
     "prop_start_date": "Дата начала",
     "prop_due_date": "Срок выполнения",
     "prop_project": "Проект",
+    "prop_prerequisites": "Предшествующие задачи",
+    "prerequisite_cycle": "Возникнет циклическая зависимость.",
     "prop_labels": "Метки",
     "activity_section": "Активность",
     "subscribe": "Подписаться",
