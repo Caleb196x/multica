@@ -594,6 +594,8 @@
     "prop_start_date": "Data de início",
     "prop_due_date": "Data de vencimento",
     "prop_project": "Projeto",
+    "prop_prerequisites": "Tarefas prévias",
+    "prerequisite_cycle": "Isso criaria uma dependência circular.",
     "prop_labels": "Etiquetas",
     "activity_section": "Atividade",
     "subscribe": "Inscrever-se",

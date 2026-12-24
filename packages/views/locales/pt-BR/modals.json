@@ -192,7 +192,31 @@
     "lead_chat_private_note": "O chat é privado para você",
     "create_agent_cta": "Criar agente",
     "choose_lead_agent_placeholder": "Escolher um Lead Agent...",
-    "lead_agent_offline_hint": "Offline. Você pode deixar uma mensagem."
+    "lead_agent_offline_hint": "Offline. Você pode deixar uma mensagem.",
+    "web": {
+      "directory_action": "Definir diretório de trabalho",
+      "directory_machine": "Executar em",
+      "directory_machine_placeholder": "Selecione uma máquina",
+      "directory_path": "Diretório de trabalho",
+      "directory_path_placeholder": "/home/usuario/projetos/app",
+      "directory_path_hint": "Use um caminho absoluto existente com permissão de escrita na máquina selecionada.",
+      "directory_path_absolute": "Insira um caminho absoluto.",
+      "directory_no_machines": "Nenhuma máquina online disponível. Peça ao proprietário do runtime para compartilhar o acesso.",
+      "directory_browse": "Procurar",
+      "directory_browser_title": "Escolha uma pasta em {{machine}}",
+      "directory_browser_root": "Diretório raiz",
+      "directory_browser_up": "Diretório superior",
+      "directory_browser_loading": "Carregando pastas...",
+      "directory_browser_error": "Não foi possível ler esta pasta. Verifique o caminho e as permissões de acesso.",
+      "directory_browser_retry": "Tentar novamente",
+      "directory_browser_search": "Buscar pastas...",
+      "directory_browser_empty": "Nenhuma pasta encontrada.",
+      "directory_browser_root_hint": "Escolha uma subpasta do projeto.",
+      "directory_browser_select": "Usar este diretório",
+      "directory_mode": "Modo de execução",
+      "directory_mode_direct_hint": "Edita esta pasta diretamente, uma execução por vez.",
+      "directory_mode_worktree_hint": "Usa uma cópia de trabalho isolada. Requer um repositório Git."
+    }
   },
   "create_issue": {
     "sr_dialog": "Nova tarefa",
